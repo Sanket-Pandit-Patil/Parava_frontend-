@@ -29,22 +29,22 @@ export default function Home() {
   }
 
   return (
-    <main className="min-h-screen bg-[#f6f8ff] dark:bg-[#0b1220] flex flex-col items-center justify-start transition-colors duration-500 overflow-x-hidden relative">
+    <main className="h-screen max-h-screen bg-[#f6f8ff] dark:bg-[#0b1220] flex flex-col items-center justify-center transition-colors duration-500 overflow-hidden relative">
       <ThemeToggle />
       <BackgroundBlobs />
 
-      {/* HERO CONTENT SECTION */}
-      <div className="relative w-full max-w-[1600px] flex flex-col md:grid md:grid-cols-2 gap-12 px-6 py-12 lg:py-24 z-10 mx-auto">
+      {/* HERO CONTENT SECTION - Constrained to Viewport */}
+      <div className="relative w-full max-w-[1600px] flex flex-col md:grid md:grid-cols-2 gap-8 lg:gap-12 px-6 h-full z-10 mx-auto items-center">
 
         {/* LEFT COMPONENT: TEXT BLOCK */}
         <motion.div
           variants={containerVariants}
           initial="hidden"
           animate="visible"
-          className="flex flex-col gap-10 lg:gap-14 pt-8 lg:pt-16"
+          className="flex flex-col gap-8 lg:gap-10"
         >
           <motion.div variants={childVariants} className="space-y-4">
-            <h1 className="text-[clamp(34px,5.2vw,88px)] tracking-tight leading-[1.05] font-normal text-slate-900 dark:text-white">
+            <h1 className="text-[clamp(34px,5.2vw,86px)] tracking-tight leading-[1.05] font-normal text-slate-900 dark:text-white">
               <span className="block text-[#8e9aaf] dark:text-slate-500">
                 A single platform to
               </span>
@@ -59,7 +59,7 @@ export default function Home() {
               </span>
             </h1>
 
-            <motion.p variants={childVariants} className="mt-6 text-[clamp(16px,1.45vw,23px)] text-[#4f46e5]/90 dark:text-indigo-400 font-medium leading-[1.65] max-w-[500px] lg:max-w-none">
+            <motion.p variants={childVariants} className="mt-4 text-[clamp(16px,1.45vw,22px)] text-[#4f46e5]/90 dark:text-indigo-400 font-medium leading-[1.65] max-w-[500px] lg:max-w-none">
               Track matters, coordinate schedules, manage <br className="hidden lg:block" />
               clients, centralize documents, and handle <br className="hidden lg:block" />
               communication - all in one system.
@@ -68,11 +68,11 @@ export default function Home() {
         </motion.div>
 
         {/* RIGHT COMPONENT: FLOATING VISUALIZATION (Desktop) */}
-        <div className="relative hidden md:block h-[600px] lg:h-[750px] w-full mt-10 lg:mt-0">
-          {/* FLOATING ELEMENTS - Anchored to the right canvas with EXTREME separation */}
+        <div className="relative hidden md:block h-[85%] w-full">
+          {/* FLOATING ELEMENTS - Re-anchored HIGHER for viewport-fit */}
 
           {/* BILLING - High Right */}
-          <div className="absolute left-[80%] top-[20%] z-20 translate-x-[-50%] translate-y-[-50%] scale-[0.85] lg:scale-[1]">
+          <div className="absolute left-[80%] top-[22%] z-20 translate-x-[-50%] translate-y-[-50%] scale-[0.85] lg:scale-[1]">
             <FloatingCard
               icon={BarChart3}
               label="Billing"
@@ -84,7 +84,7 @@ export default function Home() {
           </div>
 
           {/* MATTERS - Center Left of right column */}
-          <div className="absolute left-[30%] top-[50%] z-20 translate-x-[-50%] translate-y-[-50%] scale-[0.85] lg:scale-[1]">
+          <div className="absolute left-[30%] top-[48%] z-20 translate-x-[-50%] translate-y-[-50%] scale-[0.85] lg:scale-[1]">
             <FloatingCard
               icon={Gavel}
               label="Matters"
@@ -96,7 +96,7 @@ export default function Home() {
           </div>
 
           {/* CHAT BUBBLE - Pivot Center-Right */}
-          <div className="absolute left-[70%] top-[60%] z-30 translate-x-[-50%] translate-y-[-50%] scale-[0.85] lg:scale-[1]">
+          <div className="absolute left-[70%] top-[58%] z-30 translate-x-[-50%] translate-y-[-50%] scale-[0.85] lg:scale-[1]">
             <FloatingCard
               variant="portal"
               portalData={{
@@ -113,8 +113,8 @@ export default function Home() {
             />
           </div>
 
-          {/* TASKS - Bottom Left-Center */}
-          <div className="absolute left-[45%] top-[85%] z-10 translate-x-[-50%] translate-y-[-50%] scale-[0.82] lg:scale-[0.92]">
+          {/* TASKS - Bottom Left-Center (SHIFTED UP) */}
+          <div className="absolute left-[45%] top-[78%] z-10 translate-x-[-50%] translate-y-[-50%] scale-[0.82] lg:scale-[0.92]">
             <FloatingCard
               icon={CheckSquare}
               label="Tasks"
@@ -125,8 +125,8 @@ export default function Home() {
             />
           </div>
 
-          {/* DOCUMENTS - Bottom Right */}
-          <div className="absolute left-[90%] top-[82%] z-10 translate-x-[-50%] translate-y-[-50%] scale-[0.85] lg:scale-[1]">
+          {/* DOCUMENTS - Bottom Right (SHIFTED UP) */}
+          <div className="absolute left-[85%] top-[76%] z-10 translate-x-[-50%] translate-y-[-50%] scale-[0.85] lg:scale-[1]">
             <FloatingCard
               icon={FileText}
               label="Documents"
@@ -139,7 +139,7 @@ export default function Home() {
         </div>
 
         {/* MOBILE VISUALIZATION (Simplified Stack) */}
-        <div className="flex md:hidden flex-col gap-6 mt-12 pb-12 overflow-x-hidden">
+        <div className="flex md:hidden flex-col gap-6 mt-8 pb-8 overflow-x-hidden">
           <FloatingCard
             variant="portal"
             portalData={{
@@ -153,16 +153,11 @@ export default function Home() {
             rotation={0}
             className="w-full"
           />
-          <div className="grid grid-cols-1 gap-4">
-            <FloatingCard icon={BarChart3} label="Billing" color="blue" rotation={0} size="sm" className="w-full" />
-            <FloatingCard icon={Gavel} label="Matters" color="orange" rotation={0} size="sm" className="w-full" />
-            <FloatingCard icon={CheckSquare} label="Tasks" color="dark" rotation={0} size="sm" className="w-full" />
-          </div>
         </div>
       </div>
 
-      {/* Decorative Full-Width White Panel Section (Behind text/visualization) */}
-      <div className="absolute top-[10%] left-[2%] w-[96%] h-[80%] bg-white dark:bg-[#0f172a]/80 rounded-[64px] shadow-[0_50px_120px_rgba(15,23,42,0.05)] -z-10" />
+      {/* Decorative Backdrop Section (Constrained to Viewport) */}
+      <div className="absolute top-[8%] left-[2%] w-[96%] h-[84vh] bg-white dark:bg-[#0f172a]/80 rounded-[64px] shadow-[0_50px_120px_rgba(15,23,42,0.05)] -z-10 border border-slate-50 dark:border-slate-800" />
     </main>
   )
 }
